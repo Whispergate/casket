@@ -14,6 +14,7 @@
 
 pub mod capabilities;
 pub mod core;
+pub mod data;
 pub mod error;
 pub mod prelude;
 pub mod references;

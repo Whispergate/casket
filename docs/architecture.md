@@ -19,6 +19,13 @@ enforces that, and currently reports `phoenix` (`control.rs`, `webvisit.rs`) and
 (`driver.rs`) as debt because they name their entry points differently. A vendor module depends on
 `crate::core` helpers and `crate::error`, and never on `crate::prelude`.
 
+**`data`** (`src/data/`) is the presentation seam, added 2026-12-02: `Row { label, value, access,
+meta }`, `Access { ReadOnly, ReadWrite, Unknown }` and `Cell`. It is protocol-neutral by rule, so
+no CIP type word or array dimension appears at that level; a vendor module maps its own fields onto
+a `Row` (`vendors::rockwell::row::tag_row`), and a surface decides widths, colour and the glyph for
+`value: None`. It sits beside `core` rather than under `vendors` because two different protocols
+must produce the same shape, and a surface must not be able to tell them apart.
+
 **`prelude`** (`src/prelude.rs`) is the public door: 19 lines re-exporting `Error`/`Result`, the
 autodetect entry points (`detect_device`, `probe_all`, `sweep`, `DeviceInfo`, `VendorRegistry`, ...),
 and the handful of vendor types a first caller needs (`BeckhoffDevice`, `MqttSession`, `OmronDevice`,
